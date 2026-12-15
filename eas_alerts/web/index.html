@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css?v=20261215-9">
+  <title>Emergency Alert System</title>
+</head>
+<body>
+  <main id="editor" class="editor hidden" aria-label="Create emergency alert">
+    <header class="editor-head"><div><small data-i18n="interface"></small><h1 data-i18n="menuTitle"></h1></div><button id="close" class="close" aria-label="Close">×</button></header>
+    <div id="agency" class="agency"></div>
+    <form id="form">
+      <label><span data-i18n="alertTitle"></span><input name="title" maxlength="80" required data-i18n-placeholder="alertTitlePlaceholder"></label>
+      <label><span data-i18n="eventType"></span><select name="type" required></select></label>
+      <div class="grid">
+        <label><span data-i18n="recipients"></span><select name="scope"><option value="all" data-i18n="allPlayers">All players</option><option value="area" data-i18n="selectedArea">Selected area</option></select></label>
+        <label id="area-wrap" class="hidden"><span data-i18n="area"></span><select name="area"></select></label>
+      </div>
+      <label><span data-i18n="message"></span><textarea name="message" rows="4" maxlength="500" required data-i18n-placeholder="messagePlaceholder"></textarea><small class="counter"></small></label>
+      <label class="checkline"><input name="readAloud" type="checkbox"><span data-i18n="readAloud"></span></label>
+      <label id="voice-language-wrap" class="hidden"><span data-i18n="voiceLanguage"></span><select name="voiceLanguage"><option value="en" data-i18n="english"></option><option value="de" data-i18n="german"></option></select></label>
+      <footer><span data-i18n="review"></span><button class="send" type="submit" data-i18n="transmit"></button></footer>
+    </form>
+  </main>
+  <section id="alert" class="alert hidden" aria-live="assertive">
+    <div class="alert-top"><strong id="system-title">EMERGENCY ALERT SYSTEM</strong></div>
+    <div class="alert-body"><div class="sender-label">Alert sent by:</div><div class="agency-name" id="alert-agency"></div><div class="alert-title" id="alert-title"></div><div class="ticker-viewport"><p id="alert-message" class="ticker"></p></div></div>
+  </section>
+  <audio id="siren" src="assets/siren.ogg" preload="auto"></audio>
+  <script src="app.js?v=20261215-11"></script>
+</body>
+</html>

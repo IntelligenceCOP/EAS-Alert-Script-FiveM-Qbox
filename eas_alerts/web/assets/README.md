@@ -1,0 +1,1 @@
+Place the provided siren audio file here as `siren.ogg`. The alert configuration and NUI load that file from this folder. If you use another supported audio extension, update `Config.Audio.siren` and the resource's audio path handling accordingly.
